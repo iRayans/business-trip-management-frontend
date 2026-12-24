@@ -4,6 +4,7 @@ import { parsePage, type Page } from '@/lib/page'
 import { OVERTIME_MONTHS } from '@/features/overtime/overtime-periods'
 import type {
   EligibleEmployee,
+  OvertimeQuota,
   OvertimeRecord,
 } from '@/features/overtime/overtime-types'
 
@@ -42,4 +43,26 @@ export function parseEligibleEmployeePage(
   data: unknown,
 ): Page<EligibleEmployee> {
   return parsePage(data, parseEligibleEmployee)
+}
+
+const quotaMonthResponseSchema = z.object({
+  month: z.literal(OVERTIME_MONTHS),
+  allocatedSeats: z.number().int(),
+  usedSeats: z.number().int(),
+  remainingSeats: z.number().int(),
+})
+
+const quotaResponseSchema = z.object({
+  year: z.number().int(),
+  configured: z.boolean(),
+  totalSeats: z.number().int(),
+  unallocatedSeats: z.number().int(),
+  usedSeats: z.number().int(),
+  months: z.array(quotaMonthResponseSchema),
+})
+
+export function parseOvertimeQuota(data: unknown): OvertimeQuota {
+  const parsed = quotaResponseSchema.safeParse(data)
+  if (!parsed.success) throw new ApiError('unknown')
+  return parsed.data
 }

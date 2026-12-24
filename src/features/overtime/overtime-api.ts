@@ -4,6 +4,7 @@ import {
   parseEligibleEmployeePage,
   parseOvertime,
   parseOvertimePage,
+  parseOvertimeQuota,
 } from '@/features/overtime/overtime-schemas'
 import type {
   EligibleEmployee,
@@ -11,6 +12,8 @@ import type {
   OvertimeBatchRequest,
   OvertimeExportParams,
   OvertimePageParams,
+  OvertimeQuota,
+  OvertimeQuotaRequest,
   OvertimeRecord,
   OvertimeRequest,
 } from '@/features/overtime/overtime-types'
@@ -95,4 +98,26 @@ export async function exportOvertimePdf(
     { signal },
   )
   return blob
+}
+
+/**
+ * Annual plan of `year`. Responds with 200 even when no plan exists
+ * (`configured: false`, nothing available).
+ */
+export async function getOvertimeQuota(
+  year: number,
+  signal?: AbortSignal,
+): Promise<OvertimeQuota> {
+  return parseOvertimeQuota(
+    await apiRequest(`${BASE_PATH}/quotas/${year}`, { signal }),
+  )
+}
+
+/** Creates the annual plan of a year (it cannot be changed afterwards). Responds with 201 and the complete plan. */
+export async function createOvertimeQuota(
+  body: OvertimeQuotaRequest,
+): Promise<OvertimeQuota> {
+  return parseOvertimeQuota(
+    await apiRequest(`${BASE_PATH}/quotas`, { method: 'POST', body }),
+  )
 }

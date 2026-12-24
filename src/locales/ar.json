@@ -272,6 +272,35 @@
     "deleteSuccess": "تم حذف سجل خارج الدوام بنجاح",
     "empty": "لا توجد سجلات خارج دوام حتى الآن",
     "noMatchingResults": "لا توجد سجلات مطابقة لمعايير البحث",
+    "tabs": {
+      "records": "سجلات خارج الدوام",
+      "plan": "خطة خارج الدوام"
+    },
+    "quota": {
+      "totalSeats": "إجمالي المقاعد السنوية",
+      "allocatedSeats": "المقاعد الموزعة",
+      "unallocatedSeats": "المقاعد غير الموزعة",
+      "usedSeats": "المقاعد المستخدمة",
+      "monthName": "اسم الشهر",
+      "monthAllocated": "المقاعد المخصصة",
+      "monthRemaining": "المقاعد المتاحة",
+      "availabilityAvailable": "متاح {{remaining}} من {{allocated}}",
+      "availabilityFull": "مكتمل {{remaining}} من {{allocated}}",
+      "unallocated": "غير مخصص",
+      "notConfigured": "لم يتم إعداد خطة خارج الدوام لهذه السنة.",
+      "setupFirst": "يرجى إعداد الخطة أولاً.",
+      "confirmDescription": "هل أنت متأكد من حفظ خطة خارج الدوام السنوية؟ لن تتمكن من تعديل الخطة بعد الحفظ، ولن تكون المقاعد غير الموزعة متاحة للاستخدام.",
+      "confirmUnallocatedWarning": "تنبيه: عدد المقاعد غير الموزعة {{seats}}، ولن يمكن توزيعها بعد حفظ الخطة.",
+      "savePlan": "حفظ الخطة السنوية",
+      "distributeEvenly": "توزيع بالتساوي",
+      "setAllMonths": "تعيين قيمة لجميع الأشهر",
+      "setAllDescription": "سيتم تطبيق القيمة المدخلة على جميع الأشهر الاثني عشر.",
+      "seatsPerMonth": "عدد المقاعد لكل شهر",
+      "resetAllocations": "إعادة ضبط",
+      "progressDescription": "تم توزيع {{allocated}} من أصل {{total}} مقعدًا ({{percent}}%)",
+      "increaseMonth": "زيادة مقاعد {{month}}",
+      "decreaseMonth": "إنقاص مقاعد {{month}}"
+    },
     "months": {
       "1": "يناير",
       "2": "فبراير",
@@ -290,7 +319,14 @@
       "invalidInput": "يرجى التحقق من البيانات المدخلة",
       "notFound": "الموظف أو السجل المطلوب غير موجود",
       "civilianOnly": "خارج الدوام متاح للموظفين المدنيين فقط",
-      "failed": "تعذر إتمام العملية، يرجى المحاولة مرة أخرى"
+      "failed": "تعذر إتمام العملية، يرجى المحاولة مرة أخرى",
+      "annualQuotaExceeded": "مجموع المقاعد الموزعة يتجاوز الحصة السنوية.",
+      "invalidYear": "السنة المدخلة غير صحيحة.",
+      "quotaAlreadyConfigured": "تم إعداد خطة خارج الدوام لهذه السنة مسبقاً.",
+      "quotaBelowUsage": "لا يمكن تخصيص مقاعد أقل من عدد الموظفين المسجلين في الأشهر المحددة.",
+      "quotaNotConfigured": "لم يتم إعداد خطة خارج الدوام لهذه السنة.",
+      "quotaFull": "لا توجد مقاعد متاحة في الأشهر المحددة.",
+      "duplicate": "الموظف مسجل مسبقاً في الأشهر المحددة."
     }
   },
 

@@ -7,8 +7,10 @@ import {
 import { ApiError } from '@/lib/api-error'
 import {
   createOvertimeBatch,
+  createOvertimeQuota,
   deleteOvertime,
   getOvertime,
+  getOvertimeQuota,
   listEligibleEmployees,
   listOvertime,
   updateOvertime,
@@ -17,6 +19,7 @@ import type {
   EligibleEmployeePageParams,
   OvertimeBatchRequest,
   OvertimePageParams,
+  OvertimeQuotaRequest,
 } from '@/features/overtime/overtime-types'
 
 export const overtimeKeys = {
@@ -36,6 +39,9 @@ export const overtimeKeys = {
   employees: ({ page, size, search }: EligibleEmployeePageParams) =>
     ['overtime', 'employees', { page, size, search: search ?? '' }] as const,
   edit: (id: string) => ['overtime', 'edit', id] as const,
+  // Under the shared root, so every record mutation also refreshes availability.
+  quotas: ['overtime', 'quota'] as const,
+  quota: (year: number) => ['overtime', 'quota', year] as const,
 }
 
 export function useOvertimePage(params: OvertimePageParams) {
@@ -63,6 +69,33 @@ export function useLatestOvertime(id: string) {
     queryFn: ({ signal }) => getOvertime(id, signal),
     staleTime: 0,
     gcTime: 0,
+  })
+}
+
+/**
+ * Annual plan and availability of one year. The year is part of the key, so
+ * switching years never shows (or applies) another year's response.
+ */
+export function useOvertimeQuota(year: number | undefined) {
+  const requestedYear = year ?? 0
+  return useQuery({
+    queryKey: overtimeKeys.quota(requestedYear),
+    queryFn: ({ signal }) => getOvertimeQuota(requestedYear, signal),
+    enabled: year !== undefined,
+  })
+}
+
+/** Creates an annual plan; the response is the complete plan, so it replaces the cached year. */
+export function useCreateOvertimeQuota() {
+  const queryClient = useQueryClient()
+  const { refreshAfterStaleError } = useRefreshOvertime()
+  return useMutation({
+    mutationFn: (body: OvertimeQuotaRequest) => createOvertimeQuota(body),
+    onSuccess: (quota) => {
+      queryClient.setQueryData(overtimeKeys.quota(quota.year), quota)
+      return queryClient.invalidateQueries({ queryKey: overtimeKeys.quotas })
+    },
+    onError: refreshAfterStaleError,
   })
 }
 

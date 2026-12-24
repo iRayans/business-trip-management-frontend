@@ -1,7 +1,7 @@
 import { Plus, Search } from 'lucide-react'
 import { useEffect, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Link, useSearchParams } from 'react-router'
+import { Link, useNavigate, useSearchParams } from 'react-router'
 import { DataTable, type DataTableColumn } from '@/components/shared/DataTable'
 import { Notice } from '@/components/shared/Notice'
 import { PaginationBar } from '@/components/shared/PaginationBar'
@@ -35,6 +35,7 @@ function parsePositiveInt(value: string | null): number | null {
 
 export function EmployeesPage() {
   const { t } = useTranslation()
+  const navigate = useNavigate()
   const [searchParams, setSearchParams] = useSearchParams()
 
   // The URL holds a one-based page number; the API is zero-based.
@@ -134,6 +135,7 @@ export function EmployeesPage() {
         id: 'actions',
         header: t('common.actions'),
         className: 'w-px whitespace-nowrap',
+        stopRowClick: true,
         cell: (employee) => (
           <EmployeeRowActions
             employee={employee}
@@ -208,6 +210,9 @@ export function EmployeesPage() {
         onRetry={() => void employees.refetch()}
         emptyMessage={t(search ? 'common.noResults' : 'employees.empty')}
         skeletonRows={size > 10 ? 10 : size}
+        onRowClick={(employee) =>
+          void navigate(`/employees/${encodeURIComponent(employee.id)}`)
+        }
       />
 
       {data && data.totalElements > 0 && (

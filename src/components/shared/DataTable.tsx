@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react'
+import type { MouseEvent, ReactNode } from 'react'
 import { Button } from '@/components/ui/button'
 import { Skeleton } from '@/components/ui/skeleton'
 import {
@@ -16,7 +16,16 @@ export interface DataTableColumn<T> {
   header: ReactNode
   cell: (row: T) => ReactNode
   className?: string
+  /**
+   * Keeps clicks in this column (including portaled menus rendered by its cells)
+   * from reaching `onRowClick`. Use for action columns.
+   */
+  stopRowClick?: boolean
 }
+
+// Clicks on these keep their own behavior and never trigger the row action.
+const INTERACTIVE_SELECTOR =
+  'a, button, input, select, textarea, label, [role="button"], [role="menuitem"], [role="checkbox"]'
 
 interface DataTableProps<T> {
   columns: DataTableColumn<T>[]
@@ -33,6 +42,8 @@ interface DataTableProps<T> {
   onRetry: () => void
   emptyMessage: string
   skeletonRows?: number
+  /** Makes whole rows clickable (mouse and touch); keep a real link in the row for keyboard use. */
+  onRowClick?: (row: T) => void
 }
 
 /**
@@ -51,7 +62,21 @@ export function DataTable<T>({
   onRetry,
   emptyMessage,
   skeletonRows = 10,
+  onRowClick,
 }: DataTableProps<T>) {
+  const handleRowClick = (event: MouseEvent<HTMLTableRowElement>, row: T) => {
+    if (!onRowClick) return
+    const target = event.target
+    // Ignore portaled content and clicks on interactive elements inside the row.
+    if (!(target instanceof Element) || !event.currentTarget.contains(target)) {
+      return
+    }
+    if (target.closest(INTERACTIVE_SELECTOR)) return
+    // Selecting or copying text must not navigate.
+    if (window.getSelection()?.toString()) return
+    onRowClick(row)
+  }
+
   const fullWidthRow = (content: ReactNode) => (
     <TableRow className="hover:bg-transparent">
       <TableCell colSpan={columns.length} className="h-32 text-center">
@@ -84,9 +109,21 @@ export function DataTable<T>({
     body = fullWidthRow(<p className="text-muted-foreground">{emptyMessage}</p>)
   } else {
     body = rows.map((row) => (
-      <TableRow key={getRowKey(row)}>
+      <TableRow
+        key={getRowKey(row)}
+        className={onRowClick ? 'cursor-pointer' : undefined}
+        onClick={onRowClick ? (event) => handleRowClick(event, row) : undefined}
+      >
         {columns.map((column) => (
-          <TableCell key={column.id} className={column.className}>
+          <TableCell
+            key={column.id}
+            className={column.className}
+            onClick={
+              column.stopRowClick
+                ? (event) => event.stopPropagation()
+                : undefined
+            }
+          >
             {column.cell(row)}
           </TableCell>
         ))}

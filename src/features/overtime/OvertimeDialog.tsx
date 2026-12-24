@@ -149,6 +149,8 @@ function EditBody({
   return (
     <OvertimeForm
       mode="edit"
+      // Its own month and year keep their seat even when the month is full.
+      original={{ year: record.data.year, month: record.data.month }}
       defaultValues={{
         employee: {
           employeeId: record.data.employeeId,

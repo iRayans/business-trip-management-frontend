@@ -1,7 +1,7 @@
 import { Eye } from 'lucide-react'
 import { useEffect, useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Link, useSearchParams } from 'react-router'
+import { Link, useNavigate, useSearchParams } from 'react-router'
 import { DataTable, type DataTableColumn } from '@/components/shared/DataTable'
 import { PaginationBar } from '@/components/shared/PaginationBar'
 import { Button } from '@/components/ui/button'
@@ -31,6 +31,8 @@ export function EmployeeTripHistorySection({
   employeeId: string
 }) {
   const { t } = useTranslation()
+  const navigate = useNavigate()
+
   const [searchParams, setSearchParams] = useSearchParams()
 
   const requestedPage = parsePositiveInt(searchParams.get('page')) ?? 1
@@ -127,6 +129,7 @@ export function EmployeeTripHistorySection({
         id: 'actions',
         header: t('common.actions'),
         className: 'w-px whitespace-nowrap',
+        stopRowClick: true,
         cell: (trip) => (
           <Button variant="ghost" size="sm" asChild>
             <Link to={`/trips/${encodeURIComponent(trip.id)}`}>
@@ -162,6 +165,9 @@ export function EmployeeTripHistorySection({
           onRetry={() => void history.refetch()}
           emptyMessage={t('employees.noHistory')}
           skeletonRows={size > 10 ? 10 : size}
+          onRowClick={(trip) =>
+            void navigate(`/trips/${encodeURIComponent(trip.id)}`)
+          }
         />
 
         {data && data.totalElements > 0 && (

@@ -49,3 +49,29 @@ export type OvertimePageParams = PageParams & {
 export type EligibleEmployeePageParams = PageParams & {
   search?: string
 }
+
+/** One month of an annual overtime plan. */
+export interface OvertimeQuotaMonth {
+  month: OvertimeMonth
+  allocatedSeats: number
+  usedSeats: number
+  /** Seats still free to register; the backend is the source of truth. */
+  remainingSeats: number
+}
+
+/** Annual overtime plan of one Gregorian year; `configured` is false when none exists yet. */
+export interface OvertimeQuota {
+  year: number
+  configured: boolean
+  totalSeats: number
+  unallocatedSeats: number
+  usedSeats: number
+  months: OvertimeQuotaMonth[]
+}
+
+/** Body of POST /api/v1/overtime/quotas; `allocations` holds twelve integers, January first. */
+export interface OvertimeQuotaRequest {
+  year: number
+  totalSeats: number
+  allocations: number[]
+}
