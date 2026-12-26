@@ -6,7 +6,7 @@ export interface AuthContextValue {
   username: string | null
   /** True when the last session ended by token expiry or a rejected (401) request. */
   sessionExpired: boolean
-  /** Stores the access token in memory. Throws ApiError if the token is unusable. */
+  /** Stores the access token (memory and localStorage). Throws ApiError if the token is unusable. */
   startSession: (accessToken: string) => void
   logout: () => void
 }

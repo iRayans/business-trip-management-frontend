@@ -1,7 +1,7 @@
 import { ApiError, kindFromStatus, type ProblemDetail } from '@/lib/api-error'
 
-// The access token lives only in this module's memory: never in React state,
-// localStorage, sessionStorage or cookies, and it is never logged.
+// The access token is kept in this module's memory for requests (never in React
+// state or cookies, and never logged). AuthProvider persists it in localStorage.
 let accessToken: string | null = null
 let unauthorizedHandler: (() => void) | null = null
 

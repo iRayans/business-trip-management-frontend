@@ -13,19 +13,33 @@ import {
   type AuthContextValue,
 } from '@/features/auth/auth-context'
 import { readTokenInfo, type TokenInfo } from '@/features/auth/jwt'
+import {
+  clearToken,
+  loadStoredSession,
+  saveToken,
+} from '@/features/auth/token-storage'
 
 // setTimeout cannot exceed a signed 32-bit integer.
 const MAX_TIMER_MS = 2 ** 31 - 1
 
+/** Restores a still-valid stored token before anything renders, so no request goes out unauthenticated. */
+function restoreSession(): TokenInfo | null {
+  const stored = loadStoredSession()
+  if (!stored) return null
+  setAccessToken(stored.token)
+  return stored.info
+}
+
 export function AuthProvider({ children }: { children: ReactNode }) {
   const queryClient = useQueryClient()
-  // Only display data is React state. The token itself lives in api-client memory.
-  const [session, setSession] = useState<TokenInfo | null>(null)
+  // Only display data is React state. The token is held by api-client (and persisted in localStorage).
+  const [session, setSession] = useState<TokenInfo | null>(restoreSession)
   const [sessionExpired, setSessionExpired] = useState(false)
 
   const endSession = useCallback(
     (expired: boolean) => {
       setAccessToken(null)
+      clearToken()
       setSession(null)
       setSessionExpired(expired)
       void queryClient.cancelQueries()
@@ -38,6 +52,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     const info = readTokenInfo(accessToken)
     if (!info || info.expiresAt <= Date.now()) throw new ApiError('unknown')
     setAccessToken(accessToken)
+    saveToken(accessToken)
     setSession(info)
     setSessionExpired(false)
   }, [])

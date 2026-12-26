@@ -7,6 +7,7 @@ import { ProtectedRoute, PublicOnlyRoute } from '@/features/auth/route-guards'
 import { DashboardPage } from '@/features/dashboard/DashboardPage'
 import { EmployeeDetailsPage } from '@/features/employees/EmployeeDetailsPage'
 import { EmployeesPage } from '@/features/employees/EmployeesPage'
+import { LeavesPage } from '@/features/leaves/LeavesPage'
 import { OvertimePage } from '@/features/overtime/OvertimePage'
 import { ReportsPage } from '@/features/reports/ReportsPage'
 import { TripDetailsPage } from '@/features/trips/TripDetailsPage'
@@ -34,6 +35,7 @@ export const router = createBrowserRouter([
           { path: '/trips', element: <TripsPage /> },
           { path: '/trips/:tripId', element: <TripDetailsPage /> },
           { path: '/overtime', element: <OvertimePage /> },
+          { path: '/leaves', element: <LeavesPage /> },
           { path: '/allowances', element: <AllowanceOverviewPage /> },
           { path: '/reports', element: <ReportsPage /> },
           { path: '*', element: <NotFoundPage /> },

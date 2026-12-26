@@ -4,6 +4,7 @@ import {
   ChartColumn,
   Clock,
   LayoutDashboard,
+  TreePalm,
   Users,
 } from 'lucide-react'
 
@@ -20,6 +21,7 @@ export const navigationItems = [
     icon: BriefcaseBusiness,
   },
   { to: '/overtime', labelKey: 'navigation.overtime', icon: Clock },
+  { to: '/leaves', labelKey: 'navigation.leaves', icon: TreePalm },
   {
     to: '/allowances',
     labelKey: 'navigation.allowances',
