@@ -8,6 +8,7 @@ import type { PageParams } from '@/lib/page'
 import {
   createEmployee,
   getEmployee,
+  getEmployeeLeaveSummary,
   getEmployeeTrips,
   listEmployees,
   updateEmployee,
@@ -27,6 +28,10 @@ export const employeeKeys = {
   tripsAll: ['employees', 'trips'] as const,
   trips: (id: string, { page, size }: PageParams) =>
     ['employees', 'trips', id, { page, size }] as const,
+  /** Every employee's leave summary; invalidated after any leave change. */
+  leaveSummaryAll: ['employees', 'leaveSummary'] as const,
+  leaveSummary: (id: string, year: number) =>
+    ['employees', 'leaveSummary', id, year] as const,
 }
 
 /**
@@ -71,6 +76,15 @@ export function useEmployeeTrips(employeeId: string, params: PageParams) {
     // Keep the previous page while the next loads, but never another employee's.
     placeholderData: (previousData, previousQuery) =>
       previousQuery?.queryKey[2] === employeeId ? previousData : undefined,
+  })
+}
+
+/** Server-computed for one employee and Gregorian year; never reused across changes. */
+export function useEmployeeLeaveSummary(employeeId: string, year: number) {
+  return useQuery({
+    queryKey: employeeKeys.leaveSummary(employeeId, year),
+    queryFn: ({ signal }) => getEmployeeLeaveSummary(employeeId, year, signal),
+    gcTime: 0,
   })
 }
 

@@ -5,6 +5,7 @@ import {
   useQueryClient,
 } from '@tanstack/react-query'
 import { ApiError } from '@/lib/api-error'
+import { employeeKeys } from '@/features/employees/employee-queries'
 import {
   createLeave,
   deleteLeave,
@@ -86,7 +87,11 @@ export function useOtherEmployeesOnLeave(range: LeaveRange) {
 function useRefreshLeaves() {
   const queryClient = useQueryClient()
   const refresh = () =>
-    queryClient.invalidateQueries({ queryKey: leaveKeys.all })
+    Promise.all([
+      queryClient.invalidateQueries({ queryKey: leaveKeys.all }),
+      // Employee leave summaries are computed by the backend from the leaves.
+      queryClient.invalidateQueries({ queryKey: employeeKeys.leaveSummaryAll }),
+    ])
   const refreshAfterStaleError = (error: unknown) => {
     if (
       error instanceof ApiError &&

@@ -3,12 +3,14 @@ import { ApiError } from '@/lib/api-error'
 import type { Page } from '@/lib/page'
 import {
   parseEmployee,
+  parseEmployeeLeaveSummary,
   parseEmployeePage,
   parseEmployeeTripHistory,
 } from '@/features/employees/employee-schemas'
 import type {
   CreateEmployeeRequest,
   Employee,
+  EmployeeLeaveSummary,
   EmployeePage,
   EmployeePageParams,
   UpdateEmployeeRequest,
@@ -64,6 +66,25 @@ export async function getEmployeeTrips(
     throw new ApiError('unknown')
   }
   return history.trips
+}
+
+/**
+ * The response states its year; one for another year than requested is
+ * rejected, never displayed.
+ */
+export async function getEmployeeLeaveSummary(
+  employeeId: string,
+  year: number,
+  signal?: AbortSignal,
+): Promise<EmployeeLeaveSummary> {
+  const summary = parseEmployeeLeaveSummary(
+    await apiRequest(
+      `/api/v1/employee-leaves/${encodeURIComponent(employeeId)}/leaves/summary?year=${encodeURIComponent(year)}`,
+      { signal },
+    ),
+  )
+  if (summary.year !== year) throw new ApiError('unknown')
+  return summary
 }
 
 export async function createEmployee(

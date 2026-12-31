@@ -10,6 +10,7 @@ import { Skeleton } from '@/components/ui/skeleton'
 import { EmployeeAllowanceSection } from '@/features/employees/EmployeeAllowanceSection'
 import { getEmployeeErrorKey } from '@/features/employees/employee-errors'
 import { useEmployee } from '@/features/employees/employee-queries'
+import { EmployeeLeaveSummarySection } from '@/features/employees/EmployeeLeaveSummarySection'
 import { EmployeeTripHistorySection } from '@/features/employees/EmployeeTripHistorySection'
 import { EmployeeTypeBadge } from '@/features/employees/EmployeeTypeBadge'
 import { EmployeeTripsReportDialog } from '@/features/reports/EmployeeTripsReportDialog'
@@ -164,8 +165,9 @@ function EmployeeDetails({ employeeId }: { employeeId: string }) {
         </CardContent>
       </Card>
 
-      {/* Independent queries: either one can fail without hiding the other. */}
+      {/* Independent queries: any one can fail without hiding the others. */}
       <EmployeeAllowanceSection employeeId={data.id} />
+      <EmployeeLeaveSummarySection employeeId={data.id} />
       <EmployeeTripHistorySection employeeId={data.id} />
     </div>
   )

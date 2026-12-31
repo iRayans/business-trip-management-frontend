@@ -4,9 +4,11 @@ import { parsePage } from '@/lib/page'
 import { EMPLOYEE_TYPES } from '@/features/employees/employee-types'
 import type {
   Employee,
+  EmployeeLeaveSummary,
   EmployeePage,
   EmployeeTripHistory,
 } from '@/features/employees/employee-types'
+import { LEAVE_TYPES } from '@/features/leaves/leave-types'
 import { parseTripPage } from '@/features/trips/trip-schemas'
 
 // UNVERIFIED against a real response: whether the active flag is serialized as
@@ -67,4 +69,27 @@ export function parseEmployeeTripHistory(data: unknown): EmployeeTripHistory {
     employeeId: envelope.data.employeeId,
     trips: parseTripPage(envelope.data.businessTripDto),
   }
+}
+
+const count = z.number().int().nonnegative()
+
+const leaveSummarySchema = z.object({
+  year: z.number().int(),
+  totalLeaves: count,
+  totalLeaveDays: count,
+  hasOverlappingLeaves: z.boolean(),
+  breakdown: z.array(
+    z.object({
+      leaveType: z.enum(LEAVE_TYPES),
+      leaveCount: count,
+      recordedDays: count,
+    }),
+  ),
+})
+
+/** A malformed body is an error, never a summary of zeros. */
+export function parseEmployeeLeaveSummary(data: unknown): EmployeeLeaveSummary {
+  const parsed = leaveSummarySchema.safeParse(data)
+  if (!parsed.success) throw new ApiError('unknown')
+  return parsed.data
 }

@@ -98,8 +98,12 @@
     "yearSummary": "ملخص الانتدابات لعام {{year}}",
     "tripStatisticsNote": "تشمل الإحصائيات الانتدابات المسجلة خلال السنة المحددة حسب حالتها الحالية.",
     "totalEmployees": "إجمالي الموظفين",
-    "activeEmployees": "الموظفون النشطون",
-    "inactiveEmployees": "الموظفون غير النشطين",
+    "availability": {
+      "title": "حالة الموظفين اليوم",
+      "available": "متاح",
+      "onLeave": "إجازة",
+      "onTrip": "انتداب"
+    },
     "totalTrips": "إجمالي الانتدابات",
     "scheduledTrips": "الانتدابات المجدولة",
     "ongoingTrips": "الانتدابات الجارية",
@@ -155,6 +159,14 @@
     "deactivateSuccess": "تم تعطيل الموظف بنجاح.",
     "notFound": "الموظف غير موجود.",
     "duplicateNumber": "الرقم الوظيفي مستخدم بالفعل.",
+    "leaveSummary": {
+      "title": "ملخص الإجازات",
+      "totalLeaves": "إجمالي الإجازات",
+      "totalLeaveDays": "إجمالي أيام الإجازات",
+      "leaveCount": "عدد الإجازات",
+      "recordedDays": "عدد الأيام المسجلة",
+      "overlapNote": "توجد إجازات متداخلة، لذلك تُحتسب الأيام المشتركة مرة واحدة فقط في إجمالي أيام الإجازات."
+    },
     "history": "سجل الانتدابات",
     "noHistory": "لا توجد انتدابات مسجلة لهذا الموظف."
   },

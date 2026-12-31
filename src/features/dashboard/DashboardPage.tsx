@@ -10,6 +10,7 @@ import {
 } from '@/components/ui/card'
 import { Skeleton } from '@/components/ui/skeleton'
 import { useDashboardSummary } from '@/features/dashboard/dashboard-queries'
+import { EmployeeAvailabilityChart } from '@/features/dashboard/EmployeeAvailabilityChart'
 import type { DashboardSummary } from '@/features/dashboard/dashboard-types'
 import { getErrorMessageKey } from '@/lib/api-error'
 import { formatNumber } from '@/lib/format'
@@ -88,27 +89,23 @@ function SummaryContent({ summary }: { summary: DashboardSummary }) {
   const { t } = useTranslation()
   return (
     <>
-      <StatSection
-        title={t('dashboard.overview')}
-        titleId="dashboard-overview-title"
-        columns="sm:grid-cols-3"
-      >
-        <StatCard
-          label={t('dashboard.totalEmployees')}
-          value={summary.totalEmployees}
-          testId="dashboard-total-employees"
-        />
-        <StatCard
-          label={t('dashboard.activeEmployees')}
-          value={summary.activeEmployees}
-          testId="dashboard-active-employees"
-        />
-        <StatCard
-          label={t('dashboard.inactiveEmployees')}
-          value={summary.inactiveEmployees}
-          testId="dashboard-inactive-employees"
-        />
-      </StatSection>
+      <Card aria-labelledby="dashboard-overview-title">
+        <CardHeader>
+          <CardTitle id="dashboard-overview-title">
+            {t('dashboard.overview')}
+          </CardTitle>
+        </CardHeader>
+        <CardContent className="flex flex-col items-stretch gap-4 md:flex-row md:items-center md:gap-8">
+          <dl className="md:w-56 md:shrink-0">
+            <StatCard
+              label={t('dashboard.totalEmployees')}
+              value={summary.totalEmployees}
+              testId="dashboard-total-employees"
+            />
+          </dl>
+          <EmployeeAvailabilityChart summary={summary} />
+        </CardContent>
+      </Card>
 
       {/* `year` is the year the backend reported, shown as returned. */}
       <StatSection
